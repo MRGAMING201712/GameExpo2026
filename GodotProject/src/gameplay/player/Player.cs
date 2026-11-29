@@ -58,7 +58,7 @@ public partial class Player : CharacterBody2D
 		sprite.AnimationFinished += OnAnimationFinished;
 		brushTip.Modulate = PaintManager.Instance.palette[currentColor + 1]; // cuz palette has transluscent as 0
 		brushHitbox.Monitoring = false;
-    	brushHitbox.AreaEntered += OnBrushHit;
+		brushHitbox.AreaEntered += OnBrushHit;
 		PlayAnim(DirAnim("idle"));
 	}
 
