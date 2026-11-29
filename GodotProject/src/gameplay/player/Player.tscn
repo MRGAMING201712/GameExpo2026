@@ -178,7 +178,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4b25y")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 5.0
 }, {
@@ -189,7 +189,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_woyon")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hurt",
 "speed": 5.0
 }, {
@@ -351,7 +351,7 @@ shape = SubResource("CircleShape2D_2qkkm")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1158000071]
 sprite_frames = SubResource("SpriteFrames_wa5q6")
-animation = &"death"
+animation = &"victory"
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=825049684]
 collision_layer = 0

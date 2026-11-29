@@ -1,22 +1,35 @@
 [gd_scene format=3 uid="uid://bix31i48erx3m"]
 
-[ext_resource type="Script" uid="uid://da07hb8al8h4q" path="res://src/ui/mainMenu/ButtonTest.cs" id="1_3hd5p"]
-[ext_resource type="PackedScene" uid="uid://jucg77hmkrba" path="res://src/core/mainGame/mainGame.tscn" id="2_v4ns1"]
+[ext_resource type="Script" uid="uid://wmxofev8o5xh" path="res://src/ui/gameOver/GameOver.cs" id="1_mmpoe"]
 
-[node name="MainMenu" type="Node2D" unique_id=1370688210]
+[node name="GameOver" type="Node2D" unique_id=1370688210 node_paths=PackedStringArray("retryButton", "mainMenuButton", "zonesLabel", "timeLabel")]
+process_mode = 3
+script = ExtResource("1_mmpoe")
+retryButton = NodePath("Retry")
+mainMenuButton = NodePath("Main Menu")
+zonesLabel = NodePath("ZonesCleared")
+timeLabel = NodePath("RunTime")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1356053144]
 offset_right = 1158.0
 offset_bottom = 653.0
+mouse_filter = 2
+color = Color(0, 0.63386685, 0.76121885, 1)
 
-[node name="Button" type="Button" parent="." unique_id=212309620]
+[node name="Retry" type="Button" parent="." unique_id=212309620]
 offset_left = 543.0
 offset_top = 346.0
 offset_right = 551.0
 offset_bottom = 354.0
-text = "START GAME"
-script = ExtResource("1_3hd5p")
-mainGame = ExtResource("2_v4ns1")
+text = "Retry"
+
+[node name="Main Menu" type="Button" parent="." unique_id=1186783868]
+offset_left = 393.0
+offset_top = 346.0
+offset_right = 467.0
+offset_bottom = 375.0
+text = "Main Menu
+"
 
 [node name="Label" type="Label" parent="." unique_id=123509199]
 anchors_preset = 5
@@ -27,4 +40,28 @@ offset_top = 170.0
 offset_right = 656.0
 offset_bottom = 191.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
+
+[node name="ZonesCleared" type="Label" parent="." unique_id=1329172024]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 277.0
+offset_top = 231.0
+offset_right = 485.0
+offset_bottom = 272.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="RunTime" type="Label" parent="." unique_id=2070167082]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 672.0
+offset_top = 221.0
+offset_right = 880.0
+offset_bottom = 262.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)

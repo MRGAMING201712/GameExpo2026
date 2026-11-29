@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bo4pyuj824d05"]
+
+[ext_resource type="Script" uid="uid://dlf0k6wenary4" path="res://src/ui/victory/Victory.cs" id="1_0rdv1"]
+
+[node name="Victory" type="Node2D" unique_id=2064782472 node_paths=PackedStringArray("playAgainButton", "mainMenuButton", "zonesLabel", "timeLabel")]
+script = ExtResource("1_0rdv1")
+playAgainButton = NodePath("PlayAgain")
+mainMenuButton = NodePath("Main Menu")
+zonesLabel = NodePath("ZonesCleared")
+timeLabel = NodePath("RunTime")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1491567277]
+offset_right = 1158.0
+offset_bottom = 653.0
+mouse_filter = 2
+color = Color(0, 0.63386685, 0.76121885, 1)
+
+[node name="PlayAgain" type="Button" parent="." unique_id=1323738461]
+offset_left = 543.0
+offset_top = 346.0
+offset_right = 551.0
+offset_bottom = 354.0
+text = "Play Again
+"
+
+[node name="Main Menu" type="Button" parent="." unique_id=413473048]
+offset_left = 393.0
+offset_top = 346.0
+offset_right = 467.0
+offset_bottom = 375.0
+text = "Main Menu
+"
+
+[node name="Label" type="Label" parent="." unique_id=702977058]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 552.0
+offset_top = 170.0
+offset_right = 656.0
+offset_bottom = 191.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "VICTORY"
+
+[node name="ZonesCleared" type="Label" parent="." unique_id=254366260]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 277.0
+offset_top = 231.0
+offset_right = 485.0
+offset_bottom = 272.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="RunTime" type="Label" parent="." unique_id=563598921]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 672.0
+offset_top = 221.0
+offset_right = 880.0
+offset_bottom = 262.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)

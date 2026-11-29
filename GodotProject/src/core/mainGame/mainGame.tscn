@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://u0xb2y8ldtkk" path="res://src/core/mainGame/MainGame.cs" id="1_o4h4p"]
 [ext_resource type="PackedScene" uid="uid://q50hbkishrgg" path="res://src/gameplay/player/Player.tscn" id="2_jj3k5"]
 [ext_resource type="PackedScene" uid="uid://p5cug0cwewxw" path="res://src/ui/transition/LevelTransition.tscn" id="3_hwb6x"]
+[ext_resource type="PackedScene" uid="uid://ci3sktay25o5c" path="res://src/ui/pause/pauseScreen.tscn" id="3_o6p6i"]
 
 [node name="MainGame" type="Node" unique_id=132216327 node_paths=PackedStringArray("levelRoot", "groundVFXRoot", "entityRoot", "effectRoot", "hudRoot", "pauseRoot", "transitionRoot")]
 script = ExtResource("1_o4h4p")
@@ -46,6 +47,8 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="PauseScreen" parent="PauseLayer/PauseRoot" unique_id=1936521039 instance=ExtResource("3_o6p6i")]
+
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1809216423]
 layer = 100
 
@@ -56,6 +59,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="LevelTransition" parent="TransitionLayer/TransitionRoot" unique_id=1783321355 instance=ExtResource("3_hwb6x")]
 layout_mode = 1

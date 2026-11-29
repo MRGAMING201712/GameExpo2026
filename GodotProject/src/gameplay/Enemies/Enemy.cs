@@ -130,13 +130,7 @@ public partial class Enemy : Character
 
 	protected void ChasePlayer(float spd) 
 	{
-		GD.Print("Chasing player");
-		GD.Print("Speed: ", spd);
-		GD.Print("Player position: ", player.GlobalPosition);
-
 		Velocity = GlobalPosition.DirectionTo(player.GlobalPosition) * spd;
-
-		GD.Print("Velocity: ", Velocity);
 
 		FaceToward(player.GlobalPosition);
 	}

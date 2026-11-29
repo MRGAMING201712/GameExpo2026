@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ci3sktay25o5c"]
+
+[ext_resource type="Script" uid="uid://botnebxvcr7k5" path="res://src/ui/pause/PauseScreen.cs" id="1_aa27u"]
+[ext_resource type="Shader" uid="uid://c5g2yxtjvxl2r" path="res://src/ui/pause/blurShader.gdshader" id="1_i4qwc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yxla2"]
+shader = ExtResource("1_i4qwc")
+shader_parameter/blur = 2.0
+
+[node name="PauseScreen" type="Node2D" unique_id=1936521039 node_paths=PackedStringArray("resumeButton", "restartButton", "mainMenuButton")]
+process_mode = 3
+script = ExtResource("1_aa27u")
+resumeButton = NodePath("Resume")
+restartButton = NodePath("Restart")
+mainMenuButton = NodePath("MainMenu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1908280067]
+material = SubResource("ShaderMaterial_yxla2")
+offset_right = 1158.0
+offset_bottom = 653.0
+
+[node name="Resume" type="Button" parent="." unique_id=337042635]
+z_index = 1
+offset_left = 361.0
+offset_top = 346.0
+offset_right = 447.0
+offset_bottom = 375.0
+text = "Resume"
+
+[node name="Restart" type="Button" parent="." unique_id=1862932546]
+z_index = 1
+offset_left = 543.0
+offset_top = 346.0
+offset_right = 551.0
+offset_bottom = 354.0
+text = "Restart
+"
+
+[node name="MainMenu" type="Button" parent="." unique_id=816670729]
+z_index = 1
+offset_left = 703.0
+offset_top = 346.0
+offset_right = 789.0
+offset_bottom = 375.0
+text = "Main Menu
+"
+
+[node name="Label" type="Label" parent="." unique_id=1869906225]
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 510.0
+offset_top = 153.0
+offset_right = 668.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Paused"

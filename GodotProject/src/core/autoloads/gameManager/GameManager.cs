@@ -27,8 +27,12 @@ public partial class GameManager : Node
 	[Export] public PackedScene [] levelScenes; // not including boss level
 	[Export] public PackedScene bossLevelScene;
 	[Export] public PackedScene gameOverScene;
+	[Export] public PackedScene victoryScene;
+
 	public int kills {get; set;}
 	public int zoneIndex {get; set;}
+	public double runTime {get; set;} = 0; // time taken to complete the run, in seconds
+	public int zonesCleared {get; set;} // number of zones cleared, including the current one
 	public int enemiesAlive {get; set;} // unsure if we will have ui for enemies alive, but if we do this is the counter
 
 	private bool bIsTransitioning = false;
@@ -39,6 +43,25 @@ public partial class GameManager : Node
 		Instance = this;
 		EventManager.Instance.CoverageChanged += OnCoverageChanged;
 		EventManager.Instance.TransitionLevels += OnTransitionLevels;
+		EventManager.Instance.PlayerDied += OnPlayerDied;
+	}
+
+	public override void _Process(double delta)
+	{
+		if (bCanControlPlayer)
+		{
+			runTime += delta;
+		}
+	}
+
+	public void StartNewGame()
+	{
+		GetTree().ChangeSceneToPacked(mainGameScene);
+	}
+
+	public void GoToMainMenu()
+	{
+		GetTree().ChangeSceneToPacked(mainMenuScreen);
 	}
 
 	public void MainGameReady()
@@ -52,6 +75,8 @@ public partial class GameManager : Node
 		kills = 0;
 		zoneIndex = 0;
 		enemiesAlive = 0;
+		runTime = 0;
+		zonesCleared = 0;
 		bIsTransitioning = false;
 		GetTree().Paused = false;
 	}
@@ -92,6 +117,10 @@ public partial class GameManager : Node
 		} 
 
 		zoneIndex++;
+		if(zoneIndex != 0)
+		{
+			zonesCleared++;
+		}
 		if (zoneIndex >= levelScenes.Length)
 		{
 		   GoToLevel(bossLevelScene, GameState.BossFight); 
@@ -112,5 +141,20 @@ public partial class GameManager : Node
 			currentState = GameState.GateOpen;
 			EventManager.Instance.EmitSignal("GateOpened");
 		}
+	}
+
+	public static string FormatTime(double seconds)
+	{
+		int totalSeconds = (int)seconds;
+		int minutes = totalSeconds / 60;
+		int secondsLeft = totalSeconds % 60;
+		return minutes + ":" + secondsLeft.ToString("00");
+	}
+
+	public void OnPlayerDied()
+	{
+		currentState = GameState.Lost;
+		GetTree().Paused = true;
+		MainGame.Instance.ShowGameOverScreen();
 	}
 }

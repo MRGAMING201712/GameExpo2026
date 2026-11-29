@@ -80,6 +80,7 @@ public partial class Player : CharacterBody2D
 
 		if (@event.IsActionPressed("attack") && !bIsSwinging)
 		{
+			/*
 			bIsSwinging = true;
 			bIsHurt = false;
 			brushRoot.Visible = true;
@@ -93,6 +94,8 @@ public partial class Player : CharacterBody2D
 			swingTween = CreateTween();
 			swingTween.TweenMethod(Callable.From<float>(SwingStep), -arcLength, arcLength, timeForSwing).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
 			swingTween.TweenCallback(Callable.From(EndSwing));
+			*/
+			TakeDamage(1);
 		}
 
 		if (@event.IsActionPressed("switchPaintUp"))
@@ -129,6 +132,11 @@ public partial class Player : CharacterBody2D
 	}
 	public override void _PhysicsProcess(double delta)
 	{
+		if (invulnTimer > 0f)
+		{
+			invulnTimer -= (float)delta;
+		}
+
 		if (bIsDead || bIsCelebrating || !GameManager.Instance.bCanControlPlayer)
 		{
 			Velocity = Vector2.Zero;
@@ -237,6 +245,7 @@ public partial class Player : CharacterBody2D
 
 	private void OnDied()
 	{
+		GD.Print("Player died");
 		bIsDead = true;
 		bIsHurt = false;
 		swingTween?.Kill();

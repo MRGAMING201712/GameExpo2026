@@ -79,4 +79,16 @@ public partial class MainGame : Node
 		cam.LimitBottom = (int)bottomRight.Y;
 		cam.ResetSmoothing();
 	}
+
+	public void ShowGameOverScreen()
+	{
+		ClearLevel();
+		GetTree().ChangeSceneToPacked(GameManager.Instance.gameOverScene);
+	}
+
+	public void ShowVictoryScreen()
+	{
+		ClearLevel();
+		GetTree().ChangeSceneToPacked(GameManager.Instance.victoryScene);
+	}
 }
