@@ -1063,6 +1063,8 @@ position = Vector2(573, 384)
 navigation_polygon = SubResource("NavigationPolygon_l0bqs")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D" unique_id=1808263137]
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=454896982]
 position = Vector2(-207.5, -278.5)

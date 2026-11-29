@@ -1050,6 +1050,8 @@ position = Vector2(576, 255)
 navigation_polygon = SubResource("NavigationPolygon_l0bqs")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D" unique_id=438978987]
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1383924665]
 position = Vector2(-432.25, -127)
@@ -1077,6 +1079,7 @@ enemyScenes = [ExtResource("7_d60ag")]
 [node name="LevelBorder" type="StaticBody2D" parent="." unique_id=347317000]
 position = Vector2(443, 255)
 collision_layer = 2
+collision_mask = 2
 physics_material_override = SubResource("PhysicsMaterial_b47aq")
 
 [node name="TopWall" type="CollisionShape2D" parent="LevelBorder" unique_id=571396603]

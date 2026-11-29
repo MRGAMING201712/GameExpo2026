@@ -18,11 +18,13 @@
 [ext_resource type="Texture2D" uid="uid://bosi4kdmxtkjp" path="res://assets/art/characters/enemies/leech/leech_idle_medium_24x24.png" id="11_j14si"]
 [ext_resource type="Texture2D" uid="uid://so7r3bshouk0" path="res://assets/art/characters/enemies/leech/leech_crawl_medium_24x24.png" id="12_2c5cs"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_l0bqs"]
-radius = 8.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wi528"]
+radius = 3.895
+height = 16.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_q62xx"]
-radius = 9.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5a6yy"]
+radius = 3.9250002
+height = 16.08
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vdj5"]
 atlas = ExtResource("3_63fd5")
@@ -474,7 +476,8 @@ healthComponent = NodePath("HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2069021132]
 position = Vector2(0, 5.105)
-shape = SubResource("CircleShape2D_l0bqs")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wi528")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1782031963]
 position = Vector2(-0.04, 5.075)
@@ -482,7 +485,8 @@ collision_layer = 4
 collision_mask = 18
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1307126712]
-shape = SubResource("CircleShape2D_q62xx")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_5a6yy")
 
 [node name="HealthComponent" parent="." unique_id=937206982 instance=ExtResource("2_63fd5")]
 
