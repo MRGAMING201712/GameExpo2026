@@ -46,6 +46,8 @@ public partial class Player : CharacterBody2D
 	private FacingDir facing = FacingDir.Down;
 	private bool facingLeft = false;
 
+	[Export] public float invulnerabilityTime = 0.75f; // seconds of i-frames after taking a hit
+	private float invulnTimer = 0f;
 	private bool bIsHurt = false;
 	private bool bIsDead = false;
 	private bool bIsCelebrating = false;
@@ -56,7 +58,7 @@ public partial class Player : CharacterBody2D
 		health.HealthChanged += OnHealthChanged;
 		health.Died += OnDied;
 		sprite.AnimationFinished += OnAnimationFinished;
-		brushTip.Modulate = PaintManager.Instance.palette[currentColor + 1]; // cuz palette has transluscent as 0
+		SetColor(currentColor);
 		brushHitbox.Monitoring = false;
 		brushHitbox.AreaEntered += OnBrushHit;
 		PlayAnim(DirAnim("idle"));
@@ -93,28 +95,35 @@ public partial class Player : CharacterBody2D
 			swingTween.TweenCallback(Callable.From(EndSwing));
 		}
 
-		if(@event.IsActionPressed("switchPaintUp"))
+		if (@event.IsActionPressed("switchPaintUp"))
 		{
-			if(currentColor + 1 >= allColors.Length || currentColor + 1 > availableColors)
+			int nextColor = currentColor + 1;
+			if (nextColor > GetMaxColor())
 			{
-				currentColor = 0;
-				brushTip.Modulate = PaintManager.Instance.palette[currentColor + 1]; // cuz palette has transluscent as 0
-				return;
+				nextColor = 0; // wrap back to the first color
 			}
-			currentColor++;
-			brushTip.Modulate = PaintManager.Instance.palette[currentColor + 1]; // cuz palette has transluscent as 0
+			SetColor(nextColor);
 		}
-
-		if(@event.IsActionPressed("switchPaintDown"))
-		{            
-			if(currentColor - 1 < 0)
+		else if (@event.IsActionPressed("switchPaintDown"))
+		{
+			int nextColor = currentColor - 1;
+			if (nextColor < 0)
 			{
-				currentColor = Mathf.Min(availableColors, allColors.Length - 1);
-				brushTip.Modulate = PaintManager.Instance.palette[currentColor + 1]; // cuz palette has transluscent as 0
-				return;
+				nextColor = GetMaxColor(); // wrap to the last unlocked color
 			}
-			currentColor--;
-			brushTip.Modulate = PaintManager.Instance.palette[currentColor + 1]; // cuz palette has transluscent as 0
+			SetColor(nextColor);
+		}
+		else if (@event.IsActionPressed("color1"))
+		{
+			SetColor(0);
+		}
+		else if (@event.IsActionPressed("color2"))
+		{
+			SetColor(1);
+		}
+		else if (@event.IsActionPressed("color3"))
+		{
+			SetColor(2);
 		}
 
 	}
@@ -140,6 +149,39 @@ public partial class Player : CharacterBody2D
 		UpdateAnimation(inputDirection);
 	}
 
+	// Highest color index the player can pick right now
+	public int GetMaxColor()
+	{
+		if (availableColors > allColors.Length - 1)
+		{
+			return allColors.Length - 1;
+		}
+		return availableColors;
+	}
+
+	// Picks a paint color. Does nothing if that color isn't unlocked yet.
+	public void SetColor(int index)
+	{
+		if (index < 0 || index > GetMaxColor())
+		{
+			return;
+		}
+		currentColor = index;
+		brushTip.Modulate = PaintManager.Instance.palette[currentColor + 1]; // cuz palette has transluscent as 0
+		EventManager.Instance.EmitSignal(EventManager.SignalName.PaintColorChanged, currentColor, GetMaxColor());
+	}
+
+	public void TakeDamage(int amount)
+	{
+		if (bIsDead || bIsCelebrating || invulnTimer > 0f || !GameManager.Instance.bCanControlPlayer)
+		{
+			return;
+		}
+		invulnTimer = invulnerabilityTime;
+		health.TakeDamage(amount);
+		GD.Print("Player took damage: " + amount);
+	}
+	
 	public void TeleportToSpawnPoint(Marker2D playerSpawn)
 	{
 		// stop swinging during level transitions

@@ -17,7 +17,7 @@ public partial class HealthComponent : Node
 
 	public void TakeDamage(int damage)
 	{
-		if(damage <= 0)
+		if(damage <= 0 || currentHealth <= 0)
 		{
 		   return;  
 		}

@@ -11,6 +11,8 @@ public partial class EventManager : Node
     // Player Signals
     [Signal] public delegate void PlayerHealthChangedEventHandler(int current, int max);
     [Signal] public delegate void PlayerDiedEventHandler();
+    [Signal] public delegate void PaintColorChangedEventHandler(int colorIndex, int availableColors); // availableColors = highest unlocked index
+
 
     // Gate Signal
     [Signal] public delegate void GateOpenedEventHandler();

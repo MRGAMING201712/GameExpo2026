@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dait3y5nl7bnw" path="res://src/gameplay/spawners/PlayerSpawn.tscn" id="2_dklsv"]
 [ext_resource type="Shader" uid="uid://dfhqc7ae3o56d" path="res://src/shaders/world_reveal.gdshader" id="2_iearj"]
 [ext_resource type="PackedScene" uid="uid://c7ipfhv4quhfu" path="res://src/gameplay/gate/Gate.tscn" id="5_7y3dr"]
+[ext_resource type="PackedScene" uid="uid://bwwr506phall5" path="res://src/gameplay/Enemies/EnemySpawner.tscn" id="6_b47aq"]
+[ext_resource type="PackedScene" uid="uid://hf5g7c0e6udw" path="res://src/gameplay/Enemies/Smudge/Smudge.tscn" id="7_d60ag"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hihdp"]
 shader = ExtResource("2_iearj")
@@ -1058,3 +1060,7 @@ position = Vector2(411, 247)
 [node name="Gate" parent="." unique_id=930881152 instance=ExtResource("5_7y3dr")]
 position = Vector2(95, 260)
 rotation = -1.5378033
+
+[node name="Node2D" parent="." unique_id=975888310 instance=ExtResource("6_b47aq")]
+position = Vector2(445, 227)
+enemyScenes = [ExtResource("7_d60ag")]

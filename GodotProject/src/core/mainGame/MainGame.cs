@@ -42,6 +42,7 @@ public partial class MainGame : Node
 		}
 
 		player.availableColors = Mathf.Min(GameManager.Instance.zoneIndex, 2);
+		player.SetColor(player.currentColor);
 		player.TeleportToSpawnPoint(level.GetNode<Marker2D>("PlayerSpawn"));
 		FitCameraToLevel(level);
 	}
