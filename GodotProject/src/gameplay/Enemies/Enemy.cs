@@ -16,7 +16,7 @@ public partial class Enemy : Character
 	[Export] public float knockbackForce = 5f;
 
 	protected EnemyState state;
-	protected AnimatedSprite2D sprite;
+	[Export] protected AnimatedSprite2D sprite;
 	protected NavigationAgent2D navAgent;
 	protected Player player => MainGame.Instance?.player;
 
@@ -26,13 +26,19 @@ public partial class Enemy : Character
 	public override void _Ready()
 	{
 		base._Ready();
-		sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+		if (sprite == null)
+		{
+			sprite = GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
+		}
 		navAgent = GetNode<NavigationAgent2D>("NavigationAgent2D");
 		//GameManager.Instance.enemiesAlive++;
 		state = EnemyState.Chase;
-		sprite.FrameChanged += OnFrameChanged;
-		sprite.AnimationFinished += OnAnimationFinished;
-		PlayAnim("WALK");
+		if (sprite != null)
+		{
+			sprite.FrameChanged += OnFrameChanged;
+			sprite.AnimationFinished += OnAnimationFinished;
+			PlayAnim("WALK");
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -124,7 +130,14 @@ public partial class Enemy : Character
 
 	protected void ChasePlayer(float spd) 
 	{
-		MoveToward(player.GlobalPosition, spd);
+		GD.Print("Chasing player");
+		GD.Print("Speed: ", spd);
+		GD.Print("Player position: ", player.GlobalPosition);
+
+		Velocity = GlobalPosition.DirectionTo(player.GlobalPosition) * spd;
+
+		GD.Print("Velocity: ", Velocity);
+
 		FaceToward(player.GlobalPosition);
 	}
 
@@ -186,7 +199,7 @@ public partial class Enemy : Character
 		}
 	}
 
-	private void OnFrameChanged()
+	protected void OnFrameChanged()
 	{
 		string anim = sprite.Animation.ToString();
 		if(state == EnemyState.Attack && anim == "ATTACK" && sprite.Frame == attackHitFrame)
@@ -194,8 +207,8 @@ public partial class Enemy : Character
 			OnAttackStart();
 		}
 	}
-	
-	private void OnAnimationFinished()
+
+	protected void OnAnimationFinished()
 	{
 		switch (sprite.Animation.ToString())
 		{
