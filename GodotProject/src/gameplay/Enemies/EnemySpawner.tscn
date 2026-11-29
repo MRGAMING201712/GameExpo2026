@@ -6,4 +6,5 @@
 script = ExtResource("1_ighpm")
 
 [node name="Timer" type="Timer" parent="." unique_id=1336046048]
+
 autostart = true
