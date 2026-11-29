@@ -80,7 +80,6 @@ public partial class Player : CharacterBody2D
 
 		if (@event.IsActionPressed("attack") && !bIsSwinging)
 		{
-			/*
 			bIsSwinging = true;
 			bIsHurt = false;
 			brushRoot.Visible = true;
@@ -94,8 +93,6 @@ public partial class Player : CharacterBody2D
 			swingTween = CreateTween();
 			swingTween.TweenMethod(Callable.From<float>(SwingStep), -arcLength, arcLength, timeForSwing).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
 			swingTween.TweenCallback(Callable.From(EndSwing));
-			*/
-			TakeDamage(1);
 		}
 
 		if (@event.IsActionPressed("switchPaintUp"))

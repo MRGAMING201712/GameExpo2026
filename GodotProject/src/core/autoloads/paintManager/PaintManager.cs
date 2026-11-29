@@ -36,6 +36,7 @@ public partial class PaintManager : Node
 	private int width, height;
 	private Rect2 zoneRect;
 	private int paintable, paintedCount;
+	private int[] colorCounts = new int[4]; // painted cells of each color, use PaintColor as the index (None, Red, Blue, Yellow)
 	private bool imageChanged; 
 	private float lastCoverageEmitted = -1f;
 	
@@ -127,6 +128,7 @@ public partial class PaintManager : Node
 		blocked = new bool[width * height];
 		paintable = width * height; // how many cells count to coverage
 		paintedCount = 0;
+		colorCounts = new int[4];
 		coverage = 0f;
 		lastCoverageEmitted = -1f;
 
@@ -166,6 +168,16 @@ public partial class PaintManager : Node
 		else if(newValue == 0)
 		{
 			paintedCount--;
+		}
+
+		// per color counts
+		if (oldValue != PaintColor.None)
+		{
+			colorCounts[(int)oldValue]--;
+		}
+		if (newValue != PaintColor.None)
+		{
+			colorCounts[(int)newValue]++;
 		}
 	}
 
@@ -244,6 +256,7 @@ public partial class PaintManager : Node
 				if (cells[index] != PaintColor.None)
 				{
 					paintedCount--;
+					colorCounts[(int)cells[index]]--;
 				}
 			}
 		}
@@ -296,6 +309,16 @@ public partial class PaintManager : Node
 			return PaintColor.None;
 		}
 		return cells[cell.Y * width + cell.X];
+	}
+
+	// How much of the level is painted in one color, from 0 to 1
+	public float GetColorCoverage(PaintColor color)
+	{
+		if (paintable <= 0)
+		{
+			return 0f;
+		}
+		return (float)colorCounts[(int)color] / paintable;
 	}
 
 	public bool IsCellPainted(Vector2 worldPos)

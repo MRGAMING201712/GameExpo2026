@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://u0xb2y8ldtkk" path="res://src/core/mainGame/MainGame.cs" id="1_o4h4p"]
 [ext_resource type="PackedScene" uid="uid://q50hbkishrgg" path="res://src/gameplay/player/Player.tscn" id="2_jj3k5"]
+[ext_resource type="PackedScene" uid="uid://bsr1wjfigtekn" path="res://src/ui/hud/Hud.tscn" id="3_22qxq"]
 [ext_resource type="PackedScene" uid="uid://p5cug0cwewxw" path="res://src/ui/transition/LevelTransition.tscn" id="3_hwb6x"]
 [ext_resource type="PackedScene" uid="uid://ci3sktay25o5c" path="res://src/ui/pause/pauseScreen.tscn" id="3_o6p6i"]
 
@@ -37,6 +38,9 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Hud" parent="HudLayer/HudRoot" unique_id=2002782566 instance=ExtResource("3_22qxq")]
+layout_mode = 1
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=305098401]
 layer = 20

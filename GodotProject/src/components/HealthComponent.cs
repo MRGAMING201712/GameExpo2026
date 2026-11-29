@@ -15,6 +15,10 @@ public partial class HealthComponent : Node
 		currentHealth = maxHealth;
 	}
 
+	public int GetMaxHealth()
+	{
+		return maxHealth;
+	}
 	public void TakeDamage(int damage)
 	{
 		if(damage <= 0 || currentHealth <= 0)

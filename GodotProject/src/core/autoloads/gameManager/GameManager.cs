@@ -28,6 +28,7 @@ public partial class GameManager : Node
 	[Export] public PackedScene bossLevelScene;
 	[Export] public PackedScene gameOverScene;
 	[Export] public PackedScene victoryScene;
+	public bool bIsBossZone = false;
 
 	public int kills {get; set;}
 	public int zoneIndex {get; set;}
@@ -77,6 +78,7 @@ public partial class GameManager : Node
 		enemiesAlive = 0;
 		runTime = 0;
 		zonesCleared = 0;
+		bIsBossZone = false;
 		bIsTransitioning = false;
 		GetTree().Paused = false;
 	}
@@ -123,6 +125,7 @@ public partial class GameManager : Node
 		}
 		if (zoneIndex >= levelScenes.Length)
 		{
+			bIsBossZone = true;
 		   GoToLevel(bossLevelScene, GameState.BossFight); 
 		}
 			

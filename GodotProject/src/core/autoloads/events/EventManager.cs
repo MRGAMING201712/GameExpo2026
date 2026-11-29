@@ -20,7 +20,7 @@ public partial class EventManager : Node
     // Level Signals
     [Signal] public delegate void ZoneStartedEventHandler(int zoneIndex); // ui might need to read this
     [Signal] public delegate void TransitionLevelsEventHandler();
-
+    [Signal] public delegate void GameWonEventHandler();
 
 
 
