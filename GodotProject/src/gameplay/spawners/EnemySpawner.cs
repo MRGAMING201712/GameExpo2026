@@ -18,6 +18,12 @@ public partial class EnemySpawner : Node2D
 	}
 	public void _on_timer_timeout()
 	{
+		GameManager.GameState state = GameManager.Instance.currentState;
+		if (state != GameManager.GameState.Playing && state != GameManager.GameState.BossFight)
+		{
+			GetNode<Timer>("Timer").Stop();
+			return;
+		}
 		if(!FindSpawnPoint(out Vector2 pos))
 		{
 			return;
