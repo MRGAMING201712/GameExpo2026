@@ -70,7 +70,7 @@ public partial class GameManager : Node
 			}
 			SetWorldReveal(revealAmount);
 		}
-	}
+ 	}
 
 	public void StartNewGame()
 	{
@@ -224,7 +224,6 @@ public partial class GameManager : Node
 	private async void WinGame()
 	{
 		currentState = GameState.Won;
-		zonesCleared++;
 		EventManager.Instance.EmitSignal(EventManager.SignalName.GameWon);
 
 		await CelebrateZone();

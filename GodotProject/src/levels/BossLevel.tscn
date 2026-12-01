@@ -1022,7 +1022,7 @@ position = Vector2(-65, 339)
 position = Vector2(547, 337)
 
 [node name="Gate" parent="." index="2" unique_id=930881152]
-position = Vector2(54, 353)
+position = Vector2(33, -397)
 rotation = -1.5707964
 
 [node name="Floor" parent="." index="3" unique_id=129545228]
