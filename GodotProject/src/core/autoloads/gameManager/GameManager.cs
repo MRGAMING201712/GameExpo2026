@@ -17,6 +17,15 @@ public partial class GameManager : Node
 	}
 	public GameState currentState { get;  set; } = GameState.MainMenu ;
 
+	// Difficulty
+	public enum Difficulty
+	{
+		Easy,
+		Normal,
+		Hard
+	}
+	public Difficulty difficulty = Difficulty.Normal;
+
 	// True only when the player should move, swing and switch colors
 	public bool bCanControlPlayer => currentState is GameState.Playing or GameState.GateOpen or GameState.BossFight;
 
@@ -269,4 +278,58 @@ public partial class GameManager : Node
 		int secondsLeft = totalSeconds % 60;
 		return minutes + ":" + secondsLeft.ToString("00");
 	}
+
+	public float GetSpawnTimeMultiplier()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 1.5f;
+		}
+		if (difficulty == Difficulty.Hard)
+		{
+			return 0.6f;
+		}
+		return 1f;
+	}
+
+	public float GetMaxEnemiesMultiplier()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 0.6f;
+		}
+		if (difficulty == Difficulty.Hard)
+		{
+			return 1.5f;
+		}
+		return 1f;
+	}
+
+	public int GetPlayerMaxHealth()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 8;
+		}
+		return 6;
+	}
+
+	public float GetPaintSizeMultiplier()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 1.25f;
+		}
+		return 1f;
+	}
+
+	public int GetBrushDamage()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 2;
+		}
+		return 1;
+	}
+
 }

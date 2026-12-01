@@ -334,7 +334,7 @@ radius = 6.0
 height = 20.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_80xng"]
-radius = 12.0
+radius = 8.006939
 
 [node name="Player" type="CharacterBody2D" unique_id=12451452 node_paths=PackedStringArray("health", "brushRoot", "brushTip", "brushHitbox", "sprite")]
 scale = Vector2(3, 3)
@@ -376,8 +376,8 @@ texture = ExtResource("4_qeda6")
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BrushRoot/BrushTip/AttackHitbox" unique_id=1412811052]
-position = Vector2(-6.333334, -2.6666665)
-scale = Vector2(1.1733335, 1)
+position = Vector2(13.333334, -0.6666666)
+scale = Vector2(2.3333342, 1)
 shape = SubResource("CircleShape2D_80xng")
 
 [node name="HealthComponent" parent="." unique_id=937206982 instance=ExtResource("3_yfsif")]

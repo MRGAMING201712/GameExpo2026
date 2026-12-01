@@ -94,7 +94,7 @@ public partial class Hud : Control
             {
                 continue;
             }
-
+            heart.Visible = i * 2 < max;
             int healthInThisHeart = current - i * 2;
             if (healthInThisHeart >= 2)
             {

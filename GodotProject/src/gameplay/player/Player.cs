@@ -56,6 +56,11 @@ public partial class Player : CharacterBody2D
 
 	public override void _Ready()
 	{
+		// difficulty settings
+		health.SetMaxHealth(GameManager.Instance.GetPlayerMaxHealth());
+		paintSize *= GameManager.Instance.GetPaintSizeMultiplier();
+		brushDamage = GameManager.Instance.GetBrushDamage();
+
 		health.HealthChanged += OnHealthChanged;
 		health.Died += OnDied;
 		sprite.AnimationFinished += OnAnimationFinished;
