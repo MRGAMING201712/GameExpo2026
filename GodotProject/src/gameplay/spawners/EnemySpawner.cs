@@ -8,16 +8,23 @@ public partial class EnemySpawner : Node2D
 	[Export] public float minDistance = 120f;
 	[Export] public float spawnRadius = 30f;
 	[Export] public float maxEnemies = 20;
+	private bool bCanSpawn = true;
 
-	private float spawnTime;
+	[Export] public float spawnTime;
 	public override void _Ready()
 	{
 		var timer = GetNode<Timer>("Timer");
+		timer.WaitTime = spawnTime;
+		EventManager.Instance.ZoneCleared += OnZoneCleared;
 		timer.Timeout += _on_timer_timeout;
 		timer.Start();
 	}
 	public void _on_timer_timeout()
 	{
+		if(!bCanSpawn)
+		{
+			return;
+		}
 		if(!FindSpawnPoint(out Vector2 pos))
 		{
 			return;
@@ -67,6 +74,11 @@ public partial class EnemySpawner : Node2D
 		}
 		pos = Vector2.Zero;
 		return false;
+	}
+
+	public void OnZoneCleared()
+	{
+		bCanSpawn = false;
 	}
 
 }

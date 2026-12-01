@@ -1066,15 +1066,22 @@ position = Vector2(-191.75, 176)
 shape = SubResource("RectangleShape2D_dklsv")
 
 [node name="PlayerSpawn" parent="." unique_id=1768636704 instance=ExtResource("2_dklsv")]
-position = Vector2(411, 247)
+position = Vector2(127, 249)
 
 [node name="Gate" parent="." unique_id=930881152 instance=ExtResource("5_7y3dr")]
-position = Vector2(95, 260)
-rotation = -1.5378033
+position = Vector2(861.99994, 258)
+rotation = 1.5793886
+scale = Vector2(2.7764535, 2.130772)
 
 [node name="Node2D" parent="." unique_id=975888310 instance=ExtResource("6_b47aq")]
-position = Vector2(445, 227)
+position = Vector2(444, 227)
 enemyScenes = [ExtResource("7_d60ag")]
+spawnTime = 1.0
+
+[node name="Node2D2" parent="." unique_id=236535087 instance=ExtResource("6_b47aq")]
+position = Vector2(106, 364)
+enemyScenes = [ExtResource("7_d60ag")]
+spawnTime = 1.0
 
 [node name="LevelBorder" type="StaticBody2D" parent="." unique_id=347317000]
 position = Vector2(443, 255)

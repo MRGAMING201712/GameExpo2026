@@ -1,26 +1,87 @@
 [gd_scene format=3 uid="uid://6ht1tk4n3l1y"]
 
 [ext_resource type="Script" uid="uid://bac5o1gt7scer" path="res://src/ui/mainMenu/MainMenu.cs" id="1_pud3m"]
+[ext_resource type="Texture2D" uid="uid://uyhorryvtqtr" path="res://assets/art/ui/backgrounds/main_menu/menu_background.png" id="2_v0gcs"]
+[ext_resource type="Texture2D" uid="uid://vofhwspdqven" path="res://assets/art/ui/backgrounds/main_menu/menu_title.png" id="3_3rig1"]
+[ext_resource type="Texture2D" uid="uid://dh7lj8fjkvosx" path="res://assets/art/ui/backgrounds/main_menu/menu_controls.png" id="4_hq5bp"]
+[ext_resource type="Script" uid="uid://cwsl3e8qu03e0" path="res://src/ui/mainMenu/MenuEffects.cs" id="5_25d0a"]
+[ext_resource type="Texture2D" uid="uid://bv71jobbnnjox" path="res://assets/art/painting/splatters/Splatter_01.png" id="6_qq7fd"]
+[ext_resource type="Texture2D" uid="uid://conw8875n5rt6" path="res://assets/art/painting/splatters/Splatter_03.png" id="7_p52en"]
+[ext_resource type="Texture2D" uid="uid://iqdsoa6jq4ce" path="res://assets/art/painting/splatters/Splatter_02.png" id="8_ijeul"]
 
-[node name="MainMenu" type="Node2D" unique_id=1370688210 node_paths=PackedStringArray("playButton", "settingsButton")]
+[node name="MainMenu" type="Control" unique_id=1180116789 node_paths=PackedStringArray("playButton", "settingsButton", "exitButton")]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_pud3m")
-playButton = NodePath("playButton")
-settingsButton = NodePath("settingsButton")
+playButton = NodePath("VBoxContainer/playButton")
+settingsButton = NodePath("VBoxContainer/settingsButton")
+exitButton = NodePath("VBoxContainer/quitButton")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1356053144]
-offset_right = 1158.0
-offset_bottom = 653.0
+[node name="Background" type="TextureRect" parent="." unique_id=1604142412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_v0gcs")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="playButton" type="Button" parent="." unique_id=212309620]
-offset_left = 543.0
-offset_top = 346.0
-offset_right = 551.0
-offset_bottom = 354.0
+[node name="Splats" type="Control" parent="." unique_id=1946431060]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="TextureRect" parent="." unique_id=1905089222]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 183.0
+offset_right = 953.0
+offset_bottom = 321.0
+texture = ExtResource("3_3rig1")
+
+[node name="Controls" type="TextureRect" parent="." unique_id=1937450207]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 602.0
+offset_right = 905.0
+offset_bottom = 618.0
+texture = ExtResource("4_hq5bp")
+
+[node name="MenuEffects" type="Node" parent="." unique_id=202810825 node_paths=PackedStringArray("splatLayer", "background", "title")]
+script = ExtResource("5_25d0a")
+splatLayer = NodePath("../Splats")
+splatTextures = Array[Texture2D]([ExtResource("6_qq7fd"), ExtResource("7_p52en"), ExtResource("8_ijeul")])
+background = NodePath("../Background")
+zoomSpeed = 0.5
+title = NodePath("../Title")
+bobSpeed = 4.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=123482686]
+layout_mode = 0
+offset_left = 507.0
+offset_top = 369.0
+offset_right = 635.0
+offset_bottom = 402.0
+
+[node name="playButton" type="Button" parent="VBoxContainer" unique_id=212309620]
+layout_mode = 2
 text = "START GAME"
 
-[node name="settingsButton" type="Button" parent="." unique_id=192676715]
-offset_left = 711.0
-offset_top = 345.0
-offset_right = 839.0
-offset_bottom = 374.0
-disabled = true
+[node name="settingsButton" type="Button" parent="VBoxContainer" unique_id=192676715]
+layout_mode = 2
+text = "Settings
+"
+
+[node name="quitButton" type="Button" parent="VBoxContainer" unique_id=2074442322]
+layout_mode = 2
+text = "Quit
+"

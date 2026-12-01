@@ -21,6 +21,7 @@ public partial class EventManager : Node
     [Signal] public delegate void ZoneStartedEventHandler(int zoneIndex); // ui might need to read this
     [Signal] public delegate void TransitionLevelsEventHandler();
     [Signal] public delegate void GameWonEventHandler();
+    [Signal] public delegate void ZoneClearedEventHandler(); // when the player enters the gate
 
 
 

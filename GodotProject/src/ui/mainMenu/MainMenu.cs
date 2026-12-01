@@ -1,10 +1,11 @@
 using Godot;
 using System;
 
-public partial class MainMenu : Node2D
+public partial class MainMenu : Control
 {
     [Export] public Button playButton;
     [Export] public Button settingsButton;
+    [Export] public Button exitButton;
 
     public override void _Ready()
     {
@@ -13,6 +14,7 @@ public partial class MainMenu : Node2D
 
         playButton.Pressed += OnPlayPressed;
         settingsButton.Pressed += OnSettingsPressed;
+        exitButton.Pressed += OnExitPressed;
 
         playButton.GrabFocus(); // so Enter works right away
     }
@@ -25,5 +27,10 @@ public partial class MainMenu : Node2D
     private void OnSettingsPressed()
     {
         // wip maybe
+    }
+
+    private void OnExitPressed()
+    {
+        GetTree().Quit();
     }
 }

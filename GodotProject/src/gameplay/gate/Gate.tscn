@@ -69,7 +69,8 @@ gateTrigger = NodePath("AnimatedSprite2D/Trigger")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1643011415]
 sprite_frames = SubResource("SpriteFrames_76ii7")
-animation = &"opened"
+animation = &"closed"
+frame_progress = 0.39984837
 
 [node name="Blocker" type="StaticBody2D" parent="AnimatedSprite2D" unique_id=1246051029]
 collision_layer = 2

@@ -381,7 +381,7 @@ shape = SubResource("CircleShape2D_80xng")
 [node name="HealthComponent" parent="." unique_id=937206982 instance=ExtResource("3_yfsif")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=764403475]
-zoom = Vector2(2, 2)
+zoom = Vector2(1.63, 1.63)
 process_callback = 0
 limit_smoothed = true
 position_smoothing_enabled = true

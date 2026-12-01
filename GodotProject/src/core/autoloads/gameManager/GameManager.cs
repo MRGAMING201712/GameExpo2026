@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class GameManager : Node
 {
@@ -21,6 +22,10 @@ public partial class GameManager : Node
 
 	// Export variables
 	[Export] public float coverageToWin { get; set; } = 0.8f;
+	[Export] public float victoryRevealTime { get; set; } = 1.5f;
+	[Export] public float cheerTime { get; set; } = 0.8f;
+	[Export] public float levelHoldTime { get; set; } = 1.0f;
+	[Export] public float endScreenDelay { get; set; } = 1.5f;
 	// Level info
 	[Export] public PackedScene mainMenuScreen;
 	[Export] public PackedScene mainGameScene;
@@ -37,7 +42,8 @@ public partial class GameManager : Node
 	public int enemiesAlive {get; set;} // unsure if we will have ui for enemies alive, but if we do this is the counter
 
 	private bool bIsTransitioning = false;
-
+	private float revealAmount = 0f; // 0 = world is gray, 1 = world is full color
+	private bool bRevealing = false; 
 
 	public override void _Ready()
 	{
@@ -45,6 +51,7 @@ public partial class GameManager : Node
 		EventManager.Instance.CoverageChanged += OnCoverageChanged;
 		EventManager.Instance.TransitionLevels += OnTransitionLevels;
 		EventManager.Instance.PlayerDied += OnPlayerDied;
+		SetWorldReveal(0f);
 	}
 
 	public override void _Process(double delta)
@@ -53,15 +60,31 @@ public partial class GameManager : Node
 		{
 			runTime += delta;
 		}
+
+		if (bRevealing && revealAmount < 1f)
+		{
+			revealAmount += (float)delta / victoryRevealTime;
+			if (revealAmount > 1f)
+			{
+				revealAmount = 1f;
+			}
+			SetWorldReveal(revealAmount);
+		}
 	}
 
 	public void StartNewGame()
 	{
+		GetTree().Paused = false;
 		GetTree().ChangeSceneToPacked(mainGameScene);
 	}
 
 	public void GoToMainMenu()
 	{
+		GetTree().Paused = false;
+		currentState = GameState.MainMenu;
+		bRevealing = false;
+		revealAmount = 0f;
+		SetWorldReveal(0f);
 		GetTree().ChangeSceneToPacked(mainMenuScreen);
 	}
 
@@ -81,14 +104,17 @@ public partial class GameManager : Node
 		bIsBossZone = false;
 		bIsTransitioning = false;
 		GetTree().Paused = false;
+		bRevealing = false;
+		revealAmount = 0f;
+		SetWorldReveal(0f);
 	}
 
 	public async void GoToLevel(PackedScene newLevel, GameState newState)
 	{
 		if (bIsTransitioning)
 		{
-		  return;  
-		} 
+		  return;
+		}
 		bIsTransitioning = true;
 
 		currentState = GameState.Transitioning;
@@ -97,6 +123,10 @@ public partial class GameManager : Node
 		LevelTransition transition = MainGame.Instance.transitionRoot;
 
 		await transition.FadeToBlack();
+
+		bRevealing = false;
+		revealAmount = 0f;
+		SetWorldReveal(0f);
 
 		MainGame.Instance.LoadLevel(newLevel);
 
@@ -111,24 +141,31 @@ public partial class GameManager : Node
 		bIsTransitioning = false;
 	}
 
-	public void OnTransitionLevels()
+	public async void OnTransitionLevels()
 	{
 		if (bIsTransitioning)
 		{
-		   return; 
-		} 
-
-		zoneIndex++;
-		if(zoneIndex != 0)
-		{
-			zonesCleared++;
+		   return;
 		}
+		if (currentState == GameState.BossFight || currentState == GameState.Won || currentState == GameState.Lost)
+		{
+			return;
+		}
+
+		bIsTransitioning = true;
+		currentState = GameState.Transitioning;
+		zonesCleared++;
+
+		await CelebrateZone();
+		await Wait(levelHoldTime);
+
+		bIsTransitioning = false;
+		zoneIndex++;
 		if (zoneIndex >= levelScenes.Length)
 		{
 			bIsBossZone = true;
-		   GoToLevel(bossLevelScene, GameState.BossFight); 
+			GoToLevel(bossLevelScene, GameState.BossFight);
 		}
-			
 		else
 		{
 			GoToLevel(levelScenes[zoneIndex], GameState.Playing);
@@ -136,14 +173,94 @@ public partial class GameManager : Node
 			
 	}
 
+	public bool IsBossZone()
+	{
+		return bIsBossZone;
+	}
+
 	public void OnCoverageChanged(float coverage)
 	{
-		GD.Print(coverage);
-		if (currentState == GameState.Playing && coverage >= coverageToWin)
+		if (coverage < coverageToWin)
+		{
+			return;
+		}
+
+		if (currentState == GameState.Playing)
 		{
 			currentState = GameState.GateOpen;
-			EventManager.Instance.EmitSignal("GateOpened");
+			EventManager.Instance.EmitSignal(EventManager.SignalName.GateOpened);
 		}
+		else if (currentState == GameState.BossFight)
+		{
+			WinGame();
+		}
+	}
+
+	private async Task CelebrateZone()
+	{
+		foreach (Node node in GetTree().GetNodesInGroup("enemies"))
+		{
+			Enemy enemy = node as Enemy;
+			if (enemy != null)
+			{
+				enemy.Kill();
+			}
+		}
+
+		EventManager.Instance.EmitSignal(EventManager.SignalName.ZoneCleared);
+
+		if (MainGame.Instance != null && MainGame.Instance.player != null)
+		{
+			MainGame.Instance.player.PlayVictory();
+		}
+
+		await Wait(cheerTime);
+
+		revealAmount = 0f;
+		bRevealing = true;
+		await Wait(victoryRevealTime);
+	}
+
+	private async void WinGame()
+	{
+		currentState = GameState.Won;
+		zonesCleared++;
+		EventManager.Instance.EmitSignal(EventManager.SignalName.GameWon);
+
+		await CelebrateZone();
+		await Wait(endScreenDelay);
+
+		if (currentState != GameState.Won)
+		{
+			return;
+		}
+		MainGame.Instance.ShowVictoryScreen();
+	}
+
+	public async void OnPlayerDied()
+	{
+		if (currentState == GameState.Won || currentState == GameState.Lost)
+		{
+			return;
+		}
+		currentState = GameState.Lost;
+
+		await Wait(endScreenDelay);
+		if (currentState != GameState.Lost)
+		{
+			return;
+		}
+		MainGame.Instance.ShowGameOverScreen();
+	}
+
+	private async Task Wait(float seconds)
+	{
+		await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
+	}
+
+	private void SetWorldReveal(float value)
+	{
+		RenderingServer.GlobalShaderParameterSet("world_reveal", value);
 	}
 
 	public static string FormatTime(double seconds)
@@ -152,12 +269,5 @@ public partial class GameManager : Node
 		int minutes = totalSeconds / 60;
 		int secondsLeft = totalSeconds % 60;
 		return minutes + ":" + secondsLeft.ToString("00");
-	}
-
-	public void OnPlayerDied()
-	{
-		currentState = GameState.Lost;
-		GetTree().Paused = true;
-		MainGame.Instance.ShowGameOverScreen();
 	}
 }

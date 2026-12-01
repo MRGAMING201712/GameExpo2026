@@ -31,6 +31,7 @@ public partial class Enemy : Character
 			sprite = GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
 		}
 		navAgent = GetNode<NavigationAgent2D>("NavigationAgent2D");
+		AddToGroup("enemies");
 		//GameManager.Instance.enemiesAlive++;
 		state = EnemyState.Chase;
 		if (sprite != null)
@@ -225,6 +226,15 @@ public partial class Enemy : Character
 				QueueFree();
 				break;
 		}
+	}
+
+	public void Kill()
+	{
+		if (state == EnemyState.Dead)
+		{
+			return;
+		}
+		Die();
 	}
 }
 

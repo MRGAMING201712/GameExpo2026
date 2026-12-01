@@ -12,6 +12,7 @@ public partial class Player : CharacterBody2D
 	[Export] public float speed { get; set; } = 300.0f;
 	[Export] public float acceleration { get; set; } = 1800.0f;
 	[Export] public float friction { get; set; } = 2200.0f;
+	[Export] public float yellowSpeedMultiplier { get; set; } = 1.4f;
 
 	// painting(attacking)
 	[Export] public float arcLength = 1.2f;
@@ -142,9 +143,15 @@ public partial class Player : CharacterBody2D
 		}
 		Vector2 inputDirection = Input.GetVector("left", "right", "up", "down");
 		
+		float currentSpeed = speed;
+		if (PaintManager.Instance.GetCellColor(GlobalPosition) == PaintColor.Yellow)
+		{
+			currentSpeed = speed * yellowSpeedMultiplier;
+		}
+
 		if(inputDirection != Vector2.Zero)
 		{
-			Velocity = Velocity.MoveToward(inputDirection * speed, acceleration * (float)delta);
+			Velocity = Velocity.MoveToward(inputDirection * currentSpeed, acceleration * (float)delta);
 		}
 		else
 		{
