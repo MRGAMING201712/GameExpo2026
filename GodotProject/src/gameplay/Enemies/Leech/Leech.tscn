@@ -472,6 +472,7 @@ mediumThreshold = 1000
 largeThreshold = 4000
 bodyShape = NodePath("CollisionShape2D")
 hurtShape = NodePath("HurtBox/CollisionShape2D")
+attackCooldown = 1.0
 healthComponent = NodePath("HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2069021132]

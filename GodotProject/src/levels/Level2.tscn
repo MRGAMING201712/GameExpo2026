@@ -1043,6 +1043,7 @@ tile_map_data = PackedByteArray("AADu/wkAAAAIAAcAAADv/wkAAAAJAAcAAADw/wkAAAAJAAc
 tile_set = SubResource("TileSet_uak1q")
 
 [node name="StaticBody2D" parent="NavigationRegion2D" parent_id_path=PackedInt32Array(271845211) index="0" unique_id=601108160]
+position = Vector2(55.895, 20.205)
 collision_layer = 2
 collision_mask = 2
 
@@ -1076,10 +1077,8 @@ shape = SubResource("RectangleShape2D_hy8jv")
 
 [node name="Node2D" parent="." index="6" unique_id=975888310 instance=ExtResource("3_5a6yy")]
 position = Vector2(-448, -10)
-enemyScenes = [ExtResource("4_wi528"), ExtResource("5_1frd6"), ExtResource("6_huyvu")]
-spawnTime = 1.0
+enemyScenes = [ExtResource("4_wi528"), ExtResource("5_1frd6")]
 
 [node name="Node2D2" parent="." index="7" unique_id=1334388612 instance=ExtResource("3_5a6yy")]
 position = Vector2(-18, -256)
 enemyScenes = [ExtResource("4_wi528"), ExtResource("5_1frd6"), ExtResource("6_huyvu")]
-spawnTime = 1.0

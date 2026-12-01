@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cm8hbujo0ropt"]
+
+[ext_resource type="Script" uid="uid://d0dixwuw1ic8s" path="res://src/core/autoloads/audio/AudioManager.cs" id="1_uho3j"]
+[ext_resource type="AudioStream" uid="uid://cu8pgw6eob4op" path="res://assets/Audio/SFX/buttonClick.wav" id="2_55f8d"]
+[ext_resource type="AudioStream" uid="uid://c22hkhqixebaq" path="res://assets/Audio/SFX/enemyDeath.wav" id="3_o0lnx"]
+[ext_resource type="AudioStream" uid="uid://d28vi8xlc5dbx" path="res://assets/Audio/SFX/gateOpen.wav" id="4_05ut3"]
+[ext_resource type="AudioStream" uid="uid://bahgs7fau5jyr" path="res://assets/Audio/SFX/hit.wav" id="5_28fw5"]
+[ext_resource type="AudioStream" uid="uid://udovtcdtmjy1" path="res://assets/Audio/SFX/woosh1.mp3" id="6_bx0rt"]
+[ext_resource type="AudioStream" uid="uid://cxlanr7wst4my" path="res://assets/Audio/SFX/woosh2.wav" id="7_e18rw"]
+[ext_resource type="AudioStream" uid="uid://bbk0avxss6v03" path="res://assets/Audio/SFX/GamePlay.mp3" id="8_o0lnx"]
+
+[node name="AudioManager" type="Node2D" unique_id=456525691]
+script = ExtResource("1_uho3j")
+buttonClick = ExtResource("2_55f8d")
+enemyDeath = ExtResource("3_o0lnx")
+gateOpen = ExtResource("4_05ut3")
+hit = ExtResource("5_28fw5")
+woosh1 = ExtResource("6_bx0rt")
+woosh2 = ExtResource("7_e18rw")
+music = ExtResource("8_o0lnx")

@@ -82,6 +82,7 @@ public partial class Player : CharacterBody2D
 		if (@event.IsActionPressed("attack") && !bIsSwinging)
 		{
 			bIsSwinging = true;
+			EventManager.Instance.EmitSignal(EventManager.SignalName.PlaySfx, GD.Randi() % 2 == 0 ? "woosh1" : "woosh2");
 			bIsHurt = false;
 			brushRoot.Visible = true;
 			hitThisSwing.Clear();

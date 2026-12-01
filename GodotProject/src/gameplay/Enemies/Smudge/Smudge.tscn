@@ -191,6 +191,7 @@ animations = [{
 collision_layer = 4
 collision_mask = 22
 script = ExtResource("1_r2oxv")
+attackCooldown = 1.0
 healthComponent = NodePath("HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=382180115]

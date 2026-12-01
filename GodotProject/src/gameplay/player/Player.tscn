@@ -17,8 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://dwmagmu7xb7ck" path="res://assets/art/characters/player/pip_walk_down_16x16.png" id="11_2e0cw"]
 [ext_resource type="Texture2D" uid="uid://dn4v0s10tpe88" path="res://assets/art/characters/player/pip_walk_up_16x16.png" id="13_55st4"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_2qkkm"]
-radius = 11.38
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o5gaw"]
+radius = 6.0
+height = 19.333334
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0igfg"]
 atlas = ExtResource("2_ulph6")
@@ -328,8 +329,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_vwe8v"]
-radius = 11.38
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xttie"]
+radius = 6.0
+height = 20.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_80xng"]
 radius = 12.0
@@ -347,7 +349,7 @@ brushHitbox = NodePath("BrushRoot/BrushTip/AttackHitbox")
 sprite = NodePath("PlayerSprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=705779923]
-shape = SubResource("CircleShape2D_2qkkm")
+shape = SubResource("CapsuleShape2D_o5gaw")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1158000071]
 sprite_frames = SubResource("SpriteFrames_wa5q6")
@@ -358,7 +360,7 @@ collision_layer = 0
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1261307476]
-shape = SubResource("CircleShape2D_vwe8v")
+shape = SubResource("CapsuleShape2D_xttie")
 
 [node name="BrushRoot" type="Node2D" parent="." unique_id=1567526841]
 

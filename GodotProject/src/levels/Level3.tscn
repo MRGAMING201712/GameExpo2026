@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://dfvwp4p1iuh0j" path="res://assets/art/world/background/tilemap_packed.png" id="1_bb5hy"]
 [ext_resource type="PackedScene" uid="uid://dait3y5nl7bnw" path="res://src/gameplay/spawners/PlayerSpawn.tscn" id="2_l2xda"]
 [ext_resource type="PackedScene" uid="uid://c7ipfhv4quhfu" path="res://src/gameplay/gate/Gate.tscn" id="4_qh2n4"]
+[ext_resource type="PackedScene" uid="uid://bwwr506phall5" path="res://src/gameplay/Enemies/EnemySpawner.tscn" id="6_yaprf"]
+[ext_resource type="PackedScene" uid="uid://hf5g7c0e6udw" path="res://src/gameplay/Enemies/Smudge/Smudge.tscn" id="7_xdw06"]
+[ext_resource type="PackedScene" uid="uid://dekvonekqlo0x" path="res://src/gameplay/Enemies/Eraser/Eraser.tscn" id="8_f5y4c"]
+[ext_resource type="PackedScene" uid="uid://dnofs0u0jqbnu" path="res://src/gameplay/Enemies/Leech/Leech.tscn" id="9_5ultd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4y1dc"]
 shader = ExtResource("1_7d54g")
@@ -1129,3 +1133,7 @@ position = Vector2(0, 227)
 rotation = -1.5707964
 scale = Vector2(0.9957944, 1)
 shape = SubResource("WorldBoundaryShape2D_yaprf")
+
+[node name="Node2D" parent="." unique_id=975888310 instance=ExtResource("6_yaprf")]
+position = Vector2(572, 342)
+enemyScenes = [ExtResource("7_xdw06"), ExtResource("8_f5y4c"), ExtResource("9_5ultd")]

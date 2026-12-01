@@ -14,6 +14,7 @@ public partial class Enemy : Character
 	[Export] public int deathEffectFrame = 3; 
 	[Export] public bool canBeKnockedBack = true;
 	[Export] public float knockbackForce = 5f;
+	[Export] public float hitRadius = 24f;
 
 	protected EnemyState state;
 	[Export] protected AnimatedSprite2D sprite;
@@ -74,6 +75,7 @@ public partial class Enemy : Character
 			return;
 		}
 		base.TakeDamage(amount, hitFrom);
+		EventManager.Instance.EmitSignal(EventManager.SignalName.PlaySfx, "hit");
 		if(state == EnemyState.Chase)
 		{
 			PlayAnim("HURT");
@@ -88,6 +90,7 @@ public partial class Enemy : Character
 	{
 		state = EnemyState.Dead;
 		Velocity = Vector2.Zero;
+		EventManager.Instance.EmitSignal(EventManager.SignalName.PlaySfx, "enemyDeath");
 		PlayAnim("DEATH");
 		//GameManager.kills++;
 		//GameManager.enemiesAlive--;
@@ -197,6 +200,7 @@ public partial class Enemy : Character
 	protected void OnFrameChanged()
 	{
 		string anim = sprite.Animation.ToString();
+		OnAttackHit();
 		if(state == EnemyState.Attack && anim == "ATTACK" && sprite.Frame == attackHitFrame)
 		{
 			OnAttackStart();
@@ -235,6 +239,14 @@ public partial class Enemy : Character
 			return;
 		}
 		Die();
+	}
+
+	protected virtual void OnAttackHit()
+	{
+		if (player != null && player.GlobalPosition.DistanceTo(GlobalPosition) <= hitRadius)
+		{
+			player.TakeDamage(attackDamage);
+		}
 	}
 }
 

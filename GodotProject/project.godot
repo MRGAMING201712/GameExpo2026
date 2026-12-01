@@ -21,11 +21,13 @@ config/icon="res://icon.svg"
 EventManager="*uid://cwofxexu6ud5c"
 GameManager="*uid://bnu2u5e1n87ev"
 PaintBrush="*uid://co240ilad13wx"
+AudioManager="*uid://cm8hbujo0ropt"
 
 [display]
 
 window/size/mode=3
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://bxteiooipu551"
 
 [dotnet]
