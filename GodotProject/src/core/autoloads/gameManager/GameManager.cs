@@ -46,13 +46,15 @@ public partial class GameManager : Node
 
 	public int kills {get; set;}
 	public int zoneIndex {get; set;}
-	public double runTime {get; set;} = 0; // time taken to complete the run, in seconds
+	public double runTime {get; set;} = 0; // in seconds
 	public int zonesCleared {get; set;} // number of zones cleared, including the current one
 	public int enemiesAlive {get; set;} // unsure if we will have ui for enemies alive, but if we do this is the counter
 
 	private bool bIsTransitioning = false;
 	private float revealAmount = 0f; // 0 = world is gray, 1 = world is full color
 	private bool bRevealing = false; 
+	private bool bIsHitStopping = false;
+
 
 	public override void _Ready()
 	{
@@ -93,6 +95,7 @@ public partial class GameManager : Node
 		currentState = GameState.MainMenu;
 		bRevealing = false;
 		revealAmount = 0f;
+		Engine.TimeScale = 1.0;
 		SetWorldReveal(0f);
 		GetTree().ChangeSceneToPacked(mainMenuScreen);
 	}
@@ -115,6 +118,7 @@ public partial class GameManager : Node
 		GetTree().Paused = false;
 		bRevealing = false;
 		revealAmount = 0f;
+		Engine.TimeScale = 1.0;
 		SetWorldReveal(0f);
 	}
 
@@ -330,6 +334,21 @@ public partial class GameManager : Node
 			return 2;
 		}
 		return 1;
+	}
+
+	public async void HitStop(float seconds)
+	{
+		if (bIsHitStopping)
+		{
+			return;
+		}
+		bIsHitStopping = true;
+		Engine.TimeScale = 0.05;
+
+		await ToSignal(GetTree().CreateTimer(seconds, true, false, true), SceneTreeTimer.SignalName.Timeout);
+
+		Engine.TimeScale = 1.0;
+		bIsHitStopping = false;
 	}
 
 }

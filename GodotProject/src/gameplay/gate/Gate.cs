@@ -25,6 +25,10 @@ public partial class Gate : Node2D
 		gateSprite.Play("opened");
 		gateCollision.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
 		bIsOpen = true;
+		if (CameraShake.Instance != null)
+		{
+			CameraShake.Instance.Shake(0.4f);
+		}
 	}
 
 	public void OnBodyEntered(Node2D body)

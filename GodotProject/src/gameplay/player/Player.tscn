@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://c5wmgjqqwt4m4" path="res://assets/art/characters/player/pip_victory_16x16.png" id="10_adnpx"]
 [ext_resource type="Texture2D" uid="uid://dwmagmu7xb7ck" path="res://assets/art/characters/player/pip_walk_down_16x16.png" id="11_2e0cw"]
 [ext_resource type="Texture2D" uid="uid://dn4v0s10tpe88" path="res://assets/art/characters/player/pip_walk_up_16x16.png" id="13_55st4"]
+[ext_resource type="Script" uid="uid://b67gqas0j88d5" path="res://src/gameplay/player/CameraShake.cs" id="17_51iri"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o5gaw"]
 radius = 6.0
@@ -388,3 +389,4 @@ process_callback = 0
 limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
+script = ExtResource("17_51iri")
