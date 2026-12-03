@@ -12,7 +12,7 @@
 
 [node name="GameManager" type="Node" unique_id=1283605049]
 script = ExtResource("1_3lonx")
-coverageToWin = 0.1
+coverageToWin = 0.7
 mainMenuScreen = ExtResource("2_bi176")
 mainGameScene = ExtResource("2_mudfu")
 levelScenes = Array[PackedScene]([ExtResource("4_pvh47"), ExtResource("5_jxei3"), ExtResource("5_rhu0c")])

@@ -17,6 +17,15 @@ public partial class GameManager : Node
 	}
 	public GameState currentState { get;  set; } = GameState.MainMenu ;
 
+	// Difficulty
+	public enum Difficulty
+	{
+		Easy,
+		Normal,
+		Hard
+	}
+	public Difficulty difficulty = Difficulty.Normal;
+
 	// True only when the player should move, swing and switch colors
 	public bool bCanControlPlayer => currentState is GameState.Playing or GameState.GateOpen or GameState.BossFight;
 
@@ -37,13 +46,15 @@ public partial class GameManager : Node
 
 	public int kills {get; set;}
 	public int zoneIndex {get; set;}
-	public double runTime {get; set;} = 0; // time taken to complete the run, in seconds
+	public double runTime {get; set;} = 0; // in seconds
 	public int zonesCleared {get; set;} // number of zones cleared, including the current one
 	public int enemiesAlive {get; set;} // unsure if we will have ui for enemies alive, but if we do this is the counter
 
 	private bool bIsTransitioning = false;
 	private float revealAmount = 0f; // 0 = world is gray, 1 = world is full color
 	private bool bRevealing = false; 
+	private bool bIsHitStopping = false;
+
 
 	public override void _Ready()
 	{
@@ -70,7 +81,7 @@ public partial class GameManager : Node
 			}
 			SetWorldReveal(revealAmount);
 		}
-	}
+ 	}
 
 	public void StartNewGame()
 	{
@@ -84,6 +95,7 @@ public partial class GameManager : Node
 		currentState = GameState.MainMenu;
 		bRevealing = false;
 		revealAmount = 0f;
+		Engine.TimeScale = 1.0;
 		SetWorldReveal(0f);
 		GetTree().ChangeSceneToPacked(mainMenuScreen);
 	}
@@ -106,6 +118,7 @@ public partial class GameManager : Node
 		GetTree().Paused = false;
 		bRevealing = false;
 		revealAmount = 0f;
+		Engine.TimeScale = 1.0;
 		SetWorldReveal(0f);
 	}
 
@@ -224,7 +237,6 @@ public partial class GameManager : Node
 	private async void WinGame()
 	{
 		currentState = GameState.Won;
-		zonesCleared++;
 		EventManager.Instance.EmitSignal(EventManager.SignalName.GameWon);
 
 		await CelebrateZone();
@@ -270,4 +282,73 @@ public partial class GameManager : Node
 		int secondsLeft = totalSeconds % 60;
 		return minutes + ":" + secondsLeft.ToString("00");
 	}
+
+	public float GetSpawnTimeMultiplier()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 1.5f;
+		}
+		if (difficulty == Difficulty.Hard)
+		{
+			return 0.6f;
+		}
+		return 1f;
+	}
+
+	public float GetMaxEnemiesMultiplier()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 0.6f;
+		}
+		if (difficulty == Difficulty.Hard)
+		{
+			return 1.5f;
+		}
+		return 1f;
+	}
+
+	public int GetPlayerMaxHealth()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 8;
+		}
+		return 6;
+	}
+
+	public float GetPaintSizeMultiplier()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 1.25f;
+		}
+		return 1f;
+	}
+
+	public int GetBrushDamage()
+	{
+		if (difficulty == Difficulty.Easy)
+		{
+			return 2;
+		}
+		return 1;
+	}
+
+	public async void HitStop(float seconds)
+	{
+		if (bIsHitStopping)
+		{
+			return;
+		}
+		bIsHitStopping = true;
+		Engine.TimeScale = 0.05;
+
+		await ToSignal(GetTree().CreateTimer(seconds, true, false, true), SceneTreeTimer.SignalName.Timeout);
+
+		Engine.TimeScale = 1.0;
+		bIsHitStopping = false;
+	}
+
 }

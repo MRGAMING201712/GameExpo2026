@@ -36,4 +36,11 @@ public partial class HealthComponent : Node
 		}
 	}
 
+	public void SetMaxHealth(int newMax)
+	{
+		maxHealth = newMax;
+		currentHealth = newMax;
+		EmitSignal("HealthChanged", currentHealth, maxHealth);
+	}
+
 }

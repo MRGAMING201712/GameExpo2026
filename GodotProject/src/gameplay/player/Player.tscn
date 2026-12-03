@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://c5wmgjqqwt4m4" path="res://assets/art/characters/player/pip_victory_16x16.png" id="10_adnpx"]
 [ext_resource type="Texture2D" uid="uid://dwmagmu7xb7ck" path="res://assets/art/characters/player/pip_walk_down_16x16.png" id="11_2e0cw"]
 [ext_resource type="Texture2D" uid="uid://dn4v0s10tpe88" path="res://assets/art/characters/player/pip_walk_up_16x16.png" id="13_55st4"]
+[ext_resource type="Script" uid="uid://b67gqas0j88d5" path="res://src/gameplay/player/CameraShake.cs" id="17_51iri"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o5gaw"]
 radius = 6.0
@@ -334,7 +335,7 @@ radius = 6.0
 height = 20.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_80xng"]
-radius = 12.0
+radius = 8.006939
 
 [node name="Player" type="CharacterBody2D" unique_id=12451452 node_paths=PackedStringArray("health", "brushRoot", "brushTip", "brushHitbox", "sprite")]
 scale = Vector2(3, 3)
@@ -376,8 +377,8 @@ texture = ExtResource("4_qeda6")
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BrushRoot/BrushTip/AttackHitbox" unique_id=1412811052]
-position = Vector2(-6.333334, -2.6666665)
-scale = Vector2(1.1733335, 1)
+position = Vector2(13.333334, -0.6666666)
+scale = Vector2(2.3333342, 1)
 shape = SubResource("CircleShape2D_80xng")
 
 [node name="HealthComponent" parent="." unique_id=937206982 instance=ExtResource("3_yfsif")]
@@ -388,3 +389,4 @@ process_callback = 0
 limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
+script = ExtResource("17_51iri")

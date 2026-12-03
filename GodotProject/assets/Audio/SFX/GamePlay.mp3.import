@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://bbk0avxss6v03"
-path="res://.godot/imported/GamePlay.mp3-a7db88de053785e7a1321a34baff6c09.mp3str"
+path="res://.godot/imported/GamePlay.mp3-df283b07ba595a5fd5ee53abcfe5accd.mp3str"
 
 [deps]
 
-source_file="res://assets/Audio/SFX/GamePlay.mp3"
-dest_files=["res://.godot/imported/GamePlay.mp3-a7db88de053785e7a1321a34baff6c09.mp3str"]
+source_file="res://assets/audio/SFX/GamePlay.mp3"
+dest_files=["res://.godot/imported/GamePlay.mp3-df283b07ba595a5fd5ee53abcfe5accd.mp3str"]
 
 [params]
 

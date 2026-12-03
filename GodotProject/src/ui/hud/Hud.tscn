@@ -63,6 +63,12 @@ layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 
+[node name="Heart4" type="TextureRect" parent="HeartContainer" unique_id=409216986]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
 [node name="CoverageBar" type="ColorRect" parent="." unique_id=1301353101]
 custom_minimum_size = Vector2(360, 12)
 custom_maximum_size = Vector2(-1, 12)

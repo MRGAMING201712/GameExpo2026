@@ -56,6 +56,11 @@ public partial class Player : CharacterBody2D
 
 	public override void _Ready()
 	{
+		// difficulty settings
+		health.SetMaxHealth(GameManager.Instance.GetPlayerMaxHealth());
+		paintSize *= GameManager.Instance.GetPaintSizeMultiplier();
+		brushDamage = GameManager.Instance.GetBrushDamage();
+
 		health.HealthChanged += OnHealthChanged;
 		health.Died += OnDied;
 		sprite.AnimationFinished += OnAnimationFinished;
@@ -162,7 +167,6 @@ public partial class Player : CharacterBody2D
 		UpdateAnimation(inputDirection);
 	}
 
-	// Highest color index the player can pick right now
 	public int GetMaxColor()
 	{
 		if (availableColors > allColors.Length - 1)
@@ -172,7 +176,6 @@ public partial class Player : CharacterBody2D
 		return availableColors;
 	}
 
-	// Picks a paint color. Does nothing if that color isn't unlocked yet.
 	public void SetColor(int index)
 	{
 		if (index < 0 || index > GetMaxColor())
@@ -192,7 +195,11 @@ public partial class Player : CharacterBody2D
 		}
 		invulnTimer = invulnerabilityTime;
 		health.TakeDamage(amount);
-		GD.Print("Player took damage: " + amount);
+		GameManager.Instance.HitStop(0.08f);
+		if (CameraShake.Instance != null)
+		{
+			CameraShake.Instance.Shake(0.5f);
+		}
 	}
 	
 	public void TeleportToSpawnPoint(Marker2D playerSpawn)
@@ -274,14 +281,30 @@ public partial class Player : CharacterBody2D
 	// Attacking Logic
 	private void OnBrushHit(Area2D area)
 	{
-		if (!bIsSwinging) return;
-		if (area.Owner is not Enemy enemy) return;
-		if (hitThisSwing.Contains(enemy)) return;
+		if (!bIsSwinging)
+		{
+			return;
+		} 
+		if (area.Owner is not Enemy enemy)
+		{ 
+			return;
+		}
+		if (hitThisSwing.Contains(enemy))
+		{
+			return;
+		}
 		hitThisSwing.Add(enemy);
 		enemy.TakeDamage(brushDamage, GlobalPosition);
+		if (hitThisSwing.Count == 1)
+		{
+			GameManager.Instance.HitStop(0.06f);
+			if (CameraShake.Instance != null)
+			{
+				CameraShake.Instance.Shake(0.26f);
+			}
+		}
 	}
 	// Animation logic
-	// Priority: dead > victory > swing > hurt > walk/idle
 	private void UpdateAnimation(Vector2 inputDirection)
 	{
 		if (bIsDead || bIsCelebrating)

@@ -6,6 +6,8 @@ public partial class MainMenu : Control
     [Export] public Button playButton;
     [Export] public Button settingsButton;
     [Export] public Button exitButton;
+    [Export] public SettingsMenu settingsMenu;
+
 
     public override void _Ready()
     {
@@ -16,7 +18,7 @@ public partial class MainMenu : Control
         settingsButton.Pressed += OnSettingsPressed;
         exitButton.Pressed += OnExitPressed;
 
-        playButton.GrabFocus(); // so Enter works right away
+        playButton.GrabFocus(); // so enter works right away
     }
 
     private void OnPlayPressed()
@@ -26,7 +28,7 @@ public partial class MainMenu : Control
 
     private void OnSettingsPressed()
     {
-        // wip maybe
+	    settingsMenu.Open();    
     }
 
     private void OnExitPressed()
