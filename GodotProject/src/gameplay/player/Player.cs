@@ -31,6 +31,7 @@ public partial class Player : CharacterBody2D
 	[Export] private Area2D brushHitbox;
 	[Export] public int brushDamage = 1;
 	private readonly List<Enemy> hitThisSwing = new();
+	public bool[] colorEnabled = { true, true, true };
 
 
 	// Animations
@@ -176,9 +177,46 @@ public partial class Player : CharacterBody2D
 		return availableColors;
 	}
 
+	public bool IsColorUsable(int index)
+	{
+		return index < allColors.Length && index <= GetMaxColor() && colorEnabled[index];
+	}
+
+	public bool SetColorEnabled(int index, bool enabled)
+	{
+		if (index < 0 || index >= colorEnabled.Length)
+		{
+			return false;
+		}
+
+		if (!enabled)
+		{
+			int minColors = 0;
+			for (int i = 0; i <= GetMaxColor() && i < allColors.Length; i++)
+			{
+				if ( i != index && colorEnabled[i])
+				{
+					minColors++;
+				}
+			}
+
+			if (minColors == 0)
+			{
+				return false;
+			}
+		}
+
+		colorEnabled[index] = enabled;
+		if(!IsColorUsable(currentColor))
+		{
+			SetColor(0);
+		}
+		return true;
+	}
+
 	public void SetColor(int index)
 	{
-		if (index < 0 || index > GetMaxColor())
+		if (index < 0 || index > GetMaxColor() || !colorEnabled[index])
 		{
 			return;
 		}

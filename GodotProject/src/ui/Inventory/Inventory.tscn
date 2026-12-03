@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://b7qalo0mocn3n"]
+
+[ext_resource type="Script" uid="uid://ddpueywni6cny" path="res://src/ui/Inventory/Inventory.cs" id="1_2hcjq"]
+[ext_resource type="FontFile" uid="uid://b8gw6cqrujl46" path="res://assets/art/ui/fonts/Silkscreen-Regular.ttf" id="1_d2l62"]
+
+[node name="PaintInventory" type="Control" unique_id=2129433684 node_paths=PackedStringArray("redBox", "blueBox", "yellowBox", "closeButton")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2hcjq")
+redBox = NodePath("ColorRect/Red/RedCheck")
+blueBox = NodePath("ColorRect/Blue/BlueCheck")
+yellowBox = NodePath("ColorRect/Yellow/YellowCheck")
+closeButton = NodePath("ColorRect/Close")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1980993372]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = 1058.0
+offset_bottom = 598.0
+color = Color(0.33333334, 0.33333334, 0.33333334, 0.7529412)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=271005521]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 957.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_d2l62")
+theme_override_font_sizes/font_size = 44
+text = "Paint Inventory"
+
+[node name="Label2" type="Label" parent="ColorRect" unique_id=1742287453]
+layout_mode = 0
+offset_top = 69.0
+offset_right = 699.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Enable the paints you want to use in combat"
+
+[node name="Red" type="ColorRect" parent="ColorRect" unique_id=1892699888]
+layout_mode = 0
+offset_right = 958.0
+offset_bottom = 210.0
+color = Color(1, 1, 1, 0)
+
+[node name="Red" type="ColorRect" parent="ColorRect/Red" unique_id=2085095323]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.062000003
+anchor_bottom = 0.43100002
+offset_left = 34.0
+offset_top = 158.0
+offset_right = 50.603996
+offset_bottom = 140.75998
+color = Color(0.99480003, 0.000269821, 0.051014364, 1)
+
+[node name="Red paint" type="Label" parent="ColorRect/Red" unique_id=2112199834]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 173.0
+offset_right = 288.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 27
+text = "Red Paint"
+
+[node name="RedCheck" type="CheckBox" parent="ColorRect/Red" unique_id=2023384573]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.26700002
+anchor_bottom = 0.5
+offset_left = 400.0
+offset_top = 173.0
+offset_right = 260.214
+offset_bottom = 103.0
+text = "Enabled"
+
+[node name="Blue" type="ColorRect" parent="ColorRect" unique_id=1725209433]
+layout_mode = 0
+offset_right = 955.0
+offset_bottom = 211.0
+color = Color(1, 1, 1, 0)
+
+[node name="Blue" type="ColorRect" parent="ColorRect/Blue" unique_id=1818697038]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.062000003
+anchor_bottom = 0.43100002
+offset_left = 34.0
+offset_top = 256.0
+offset_right = 50.603992
+offset_bottom = 238.75998
+color = Color(0, 0, 0.6039216, 1)
+
+[node name="Blue paint" type="Label" parent="ColorRect/Blue" unique_id=1831846940]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 270.0
+offset_right = 305.0
+offset_bottom = 305.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 27
+text = "Blue Paint"
+
+[node name="BlueCheck" type="CheckBox" parent="ColorRect/Blue" unique_id=1719251209]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.26700002
+anchor_bottom = 0.5
+offset_left = 400.0
+offset_top = 270.0
+offset_right = 261.01498
+offset_bottom = 200.0
+text = "enabled"
+
+[node name="Yellow" type="ColorRect" parent="ColorRect" unique_id=674297570]
+layout_mode = 0
+offset_right = 969.0
+offset_bottom = 208.0
+color = Color(1, 1, 1, 0)
+
+[node name="Yellow" type="ColorRect" parent="ColorRect/Yellow" unique_id=2120527046]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.062000003
+anchor_bottom = 0.43100002
+offset_left = 34.0
+offset_top = 356.0
+offset_right = 50.603996
+offset_bottom = 338.76
+color = Color(0.99607843, 0.8666667, 0.050980393, 1)
+
+[node name="Yellow paint" type="Label" parent="ColorRect/Yellow" unique_id=1232526857]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 373.08
+offset_right = 349.0
+offset_bottom = 408.08
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 27
+text = "Yellow Paint"
+
+[node name="YellowCheck" type="CheckBox" parent="ColorRect/Yellow" unique_id=909802739]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.26700002
+anchor_bottom = 0.5
+offset_left = 400.0
+offset_top = 373.0
+offset_right = 257.27698
+offset_bottom = 304.0
+text = "Enabled"
+
+[node name="Label3" type="Label" parent="ColorRect" unique_id=955975100]
+layout_mode = 0
+offset_top = 446.0
+offset_right = 957.0
+offset_bottom = 506.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "At least one paint must remain enabled"
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="ColorRect" unique_id=612193086]
+layout_mode = 0
+offset_left = 855.0
+offset_top = 13.0
+offset_right = 945.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 21
+text = "Close
+"

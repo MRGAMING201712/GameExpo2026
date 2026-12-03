@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://u0xb2y8ldtkk" path="res://src/core/mainGame/MainGame.cs" id="1_o4h4p"]
 [ext_resource type="PackedScene" uid="uid://q50hbkishrgg" path="res://src/gameplay/player/Player.tscn" id="2_jj3k5"]
 [ext_resource type="PackedScene" uid="uid://bsr1wjfigtekn" path="res://src/ui/hud/Hud.tscn" id="3_22qxq"]
-[ext_resource type="PackedScene" uid="uid://p5cug0cwewxw" path="res://src/ui/transition/LevelTransition.tscn" id="3_hwb6x"]
+[ext_resource type="PackedScene" uid="uid://p5cug0cwewxw" path="res://src/ui/Transition/LevelTransition.tscn" id="3_hwb6x"]
 [ext_resource type="PackedScene" uid="uid://ci3sktay25o5c" path="res://src/ui/pause/pauseScreen.tscn" id="3_o6p6i"]
+[ext_resource type="PackedScene" uid="uid://b7qalo0mocn3n" path="res://src/ui/Inventory/Inventory.tscn" id="5_5dk7v"]
 
 [node name="MainGame" type="Node" unique_id=132216327 node_paths=PackedStringArray("levelRoot", "groundVFXRoot", "entityRoot", "effectRoot", "hudRoot", "pauseRoot", "transitionRoot")]
 script = ExtResource("1_o4h4p")
@@ -52,6 +53,17 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="PauseScreen" parent="PauseLayer/PauseRoot" unique_id=1936521039 instance=ExtResource("3_o6p6i")]
+
+[node name="InventoryLayer" type="CanvasLayer" parent="." unique_id=1861905958]
+
+[node name="InventoryRoot" type="Control" parent="InventoryLayer" unique_id=1638514748]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PaintInventory" parent="InventoryLayer/InventoryRoot" unique_id=2129433684 instance=ExtResource("5_5dk7v")]
+layout_mode = 1
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1809216423]
 layer = 100
