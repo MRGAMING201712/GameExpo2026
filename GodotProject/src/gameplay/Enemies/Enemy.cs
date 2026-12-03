@@ -15,6 +15,7 @@ public partial class Enemy : Character
 	[Export] public bool canBeKnockedBack = true;
 	[Export] public float knockbackForce = 5f;
 	[Export] public float hitRadius = 24f;
+	[Export] public float repathInterval = 0.25f;
 
 	protected EnemyState state;
 	[Export] protected AnimatedSprite2D sprite;
@@ -23,6 +24,7 @@ public partial class Enemy : Character
 
 	private float attackTimer;
 	private Vector2 knockVelocity;
+	private float repathTimer = 0f;
 
 	public override void _Ready()
 	{
@@ -134,9 +136,19 @@ public partial class Enemy : Character
 
 	protected void ChasePlayer(float spd) 
 	{
-		Velocity = GlobalPosition.DirectionTo(player.GlobalPosition) * spd;
+		repathTimer -= (float)GetPhysicsProcessDeltaTime();
+		if(repathTimer <= 0)
+		{
+			navAgent.TargetPosition = player.GlobalPosition;
+			repathTimer = repathInterval;
+		}
 
-		FaceToward(player.GlobalPosition);
+		Vector2 nextPosition = navAgent.GetNextPathPosition();
+		Vector2 direction = GlobalPosition.DirectionTo(nextPosition);
+
+		Velocity = direction * spd;
+
+		FaceToward(nextPosition);
 	}
 
 	protected void FaceToward(Vector2 point)
